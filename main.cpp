@@ -40,8 +40,8 @@ void ShowImage( cv::Mat image, string name = "show"){
 }
 
 string prefix = "";
-void SaveImage(cv::Mat image, string path){
-    cv::imwrite(Utf8ToGbk("outputs/" + prefix + path) , image);
+void SaveImage(cv::Mat image, string path, string pre = prefix){
+    cv::imwrite(Utf8ToGbk("outputs/" + pre + path) , image);
 }
 
 std::vector<std::vector<cv::Point>> getTarget(cv::Mat _img){
@@ -62,6 +62,7 @@ std::vector<std::vector<cv::Point>> getTarget(cv::Mat _img){
 }
 
 int main(){
+    prefix = "maskGray-";
     __MAIN_INIT();
 
     cv::Mat image = cv::imread(imageFilePath, cv::IMREAD_COLOR);
@@ -105,7 +106,8 @@ int main(){
     cv::GaussianBlur(gray, blurGray, cv::Size(5, 5), 0);
     cv::threshold(blurGray, maskGray, 120, 255, cv::THRESH_BINARY_INV);
     cout << "White point = " << cv::countNonZero(maskGray) << endl;
-    // ShowImage(maskGray);
+    ShowImage(maskGray);
+    SaveImage(maskGray, "0_Gray.png");
     
     // 二：HSV + inRange
     cv::Mat hsv, blurHsv, maskHsv;
@@ -113,7 +115,8 @@ int main(){
     cv::medianBlur(hsv, blurHsv, 5);
     cv::inRange(blurHsv, cv::Scalar(35, 80, 80), cv::Scalar(85, 255, 255), maskHsv);
     cout << "White point = " << cv::countNonZero(maskHsv) << endl;
-    // ShowImage(maskHsv);
+    ShowImage(maskHsv);
+    SaveImage(maskHsv, "0_HSV.png", "maskHsv-");
 
 
 
@@ -126,7 +129,8 @@ int main(){
     // ShowImage(k7);
     // PrintImage(k7);
 
-    prefix = "maskGray-";
+
+
     cv::Mat startImg = maskGray;
 
     cv::Mat erodedImg, dilatedImg, openedImg, closedImg_k3, closedImg;
