@@ -100,22 +100,24 @@ int main(){
     // cv::medianBlur(gray, blurGray, 5);
     // cv::GaussianBlur(image, blurColor, cv::Size(5, 5), 0);
 
-    // 一：灰度 + 固定阈值
+    // 一：灰度 + 高斯滤波 + 固定阈值
     cv::Mat gray, blurGray, maskGray;
     cv::cvtColor(image, gray, cv::COLOR_BGR2GRAY);
     cv::GaussianBlur(gray, blurGray, cv::Size(5, 5), 0);
     cv::threshold(blurGray, maskGray, 120, 255, cv::THRESH_BINARY_INV);
     cout << "White point = " << cv::countNonZero(maskGray) << endl;
-    ShowImage(maskGray);
+    // ShowImage(maskGray);
+    SaveImage(blurGray, "0_blurGray.png");
     SaveImage(maskGray, "0_Gray.png");
     
-    // 二：HSV + inRange
+    // 二：HSV + 中值滤波 + inRange
     cv::Mat hsv, blurHsv, maskHsv;
     cv::cvtColor(image, hsv, cv::COLOR_BGR2HSV);
     cv::medianBlur(hsv, blurHsv, 5);
     cv::inRange(blurHsv, cv::Scalar(35, 80, 80), cv::Scalar(85, 255, 255), maskHsv);
     cout << "White point = " << cv::countNonZero(maskHsv) << endl;
-    ShowImage(maskHsv);
+    // ShowImage(maskHsv);
+    SaveImage(blurHsv, "0_blurHsv.png", "maskHsv-");
     SaveImage(maskHsv, "0_HSV.png", "maskHsv-");
 
 
